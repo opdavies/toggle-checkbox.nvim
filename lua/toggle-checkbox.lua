@@ -60,7 +60,13 @@ M.toggle = function()
 	end
 
 	vim.api.nvim_buf_set_lines(bufnr, start_line, start_line + 1, false, { new_line })
-	vim.api.nvim_win_set_cursor(0, cursor)
+    local new_cursor = { cursor[1], cursor[2] }
+
+    if not line_with_checkbox(current_line) then
+        new_cursor[2] = new_cursor[2] + 6
+    end
+
+    vim.api.nvim_win_set_cursor(0, new_cursor)
 end
 
 vim.api.nvim_create_user_command("ToggleCheckbox", M.toggle, {})
